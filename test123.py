@@ -811,10 +811,10 @@
 #		return "This is a protected method"
 #
 #obj = MyClass()
-## Accessing protected attribute and method (by convention)
+##Accessing protected attribute and method (by convention)
 #print(obj._protected_var)
 #
-## Output: Protected attribute
+##Output: Protected attribute
 #
 #print(obj._protected_method())
 #Output: This is a protected method
