@@ -802,6 +802,8 @@
 
 
 
+
+
 #protected methods and attributes
 #class MyClass:
 #	def __init__(self):
@@ -828,6 +830,5 @@
 #f = open("C:/Users/admin/OneDrive/Documents/GettingStarted/demofile.txt",mode="r")
 #value = f.read()
 #print(value)
-#f.close()
-
+#f.close()  
 
