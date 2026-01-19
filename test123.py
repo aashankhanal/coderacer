@@ -827,11 +827,6 @@
 
 
 
-#f = open("C:/Users/admin/OneDrive/Documents/GettingStarted/demofile.txt",mode="r")
-#value = f.read()
-#print(value)
-#f.close()  
-
 
 
 
