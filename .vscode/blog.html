@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Price of a Bribe – Group Project Blog</title>
+
+    <style>
+        /* Basic reset */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            background: #060714;
+            color: #f5f5f5;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 5%;
+            background: rgba(6, 7, 20, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo-title h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .logo-title .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #f5f5f5;
+            font-size: 0.95rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .main {
+            padding: 3.5rem 5% 2.5rem;
+            background: radial-gradient(circle at top, #1e293b, #020617);
+        }
+
+        .main-content {
+            max-width: 720px;
+        }
+
+        .main h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .main p {
+            margin-bottom: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .main .hint {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #f97316, #ec4899);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 12px 25px rgba(236, 72, 153, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 35px rgba(236, 72, 153, 0.45);
+        }
+
+        /* Generic buttons */
+        .btn-secondary {
+            cursor: pointer;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: transparent;
+            color: #f5f5f5;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+
+        /* Section headers */
+        .section-header {
+            padding: 2rem 5% 1rem;
+            text-align: left;
+        }
+
+        .section-header h2 {
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            max-width: 750px;
+        }
+
+        /* Story styling */
+        .story {
+            padding-bottom: 2.5rem;
+        }
+
+        .story-block {
+            padding: 1.4rem 5%;
+            border-top: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .story-block h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #f97316;
+        }
+
+        .story-block p + p {
+            margin-top: 0.5rem;
+        }
+        /* ===========================
+   VIDEO SECTION STYLING
+   =========================== */
+
+.video-section {
+    padding: 2rem 5% 3rem;
+    background: #020617;
+    border-top: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.video-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr);
+    gap: 1.5rem;
+    padding: 0 5%;
+    box-sizing: border-box;
+}
+
+.video-player {
+    width: 100%;
+}
+
+/* Responsive 16:9 video frame */
+.video-frame {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 aspect ratio */
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: #020617;
+}
+
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Right side: description */
+.video-info {
+    background: radial-gradient(circle at top left, #111827, #020617);
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.7);
+    font-size: 0.95rem;
+}
+
+.video-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #f97316;
+}
+
+.video-info p {
+    margin-bottom: 0.6rem;
+    opacity: 0.95;
+}
+
+.video-points {
+    list-style: disc;
+    padding-left: 1.2rem;
+    margin-bottom: 0.6rem;
+}
+
+.video-points li + li {
+    margin-top: 0.25rem;
+}
+
+.video-note {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Stack layout on smaller screens */
+@media (max-width: 900px) {
+    .video-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 0;
+    }
+
+    .video-info {
+        margin-top: 1rem;
+    }
+}
+
+
+        /* Members Section */
+        .members {
+            padding: 2rem 5% 2.5rem;
+            background: #020617;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .member-card {
+            background: radial-gradient(circle at top left, #111827, #020617);
+            border-radius: 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.6);
+            position: relative;
+            outline: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .member-card.active {
+            border-color: #f97316;
+            box-shadow: 0 16px 32px rgba(249, 115, 22, 0.35);
+            transform: translateY(-3px);
+        }
+
+        .member-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .member-photo-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.8rem;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+
+        .member-photo-wrapper img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        /* Hover overlay effect */
+        .member-card:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .member-photo-wrapper figcaption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.7rem;
+            padding: 0.35rem 0.5rem;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            color: #e5e7eb;
+        }
+
+        .member-info h3 {
+            font-size: 1.05rem;
+            margin-top: 0.5rem;
+        }
+
+        .member-role {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .member-short {
+            font-size: 0.9rem;
+        }
+
+        .member-details {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .member-details ul {
+            padding-left: 1.1rem;
+        }
+
+        .member-details li + li {
+            margin-top: 0.25rem;
+        }
+
+        /* Expanded state */
+        .member-card.expanded .member-details {
+            display: block;
+        }
+
+        /* Keyboard hint */
+        .keyboard-hint {
+            padding: 1rem 0.1rem 0;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Process / Journey */
+        .process {
+            padding: 2rem 5% 3rem;
+            background: #020617;
+            border-top: 1px solid rgba(148, 163, 184, 0.4);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.4rem;
+            margin-top: 1.4rem;
+        }
+
+        .process-card {
+            background: radial-gradient(circle at top, #111827, #020617);
+            padding: 1.2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 1rem 5% 1.5rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.3);
+            font-size: 0.85rem;
+            background: #020617;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.16);
+        }
+
+        .footer-links a:hover {
+            background: rgba(148, 163, 184, 0.3);
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+            }
+
+            .main {
+                padding-top: 2.5rem;
+            }
+        }
+          /* Two-column layout for members + social media campaign */
+.members-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.4fr);
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+        /* Social media campaign sidebar */
+.social-campaign {
+    background: radial-gradient(circle at top right, #111827, #020617);
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    padding: 1rem;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.7);
+    outline: none;
+}
+
+.social-campaign:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.6);
+}
+
+.social-campaign h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+.campaign-intro {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-bottom: 0.8rem;
+}
+/* Home (Main) Section Layout */
+.main-layout {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;  /* aligns image slightly above content */
+    gap: 2rem;
+}
+
+/* Left text area */
+.main-content {
+    flex: 1;
+    max-width: 700px;
+}
+
+/* Right-side image area */
+.main-image {
+    flex: 0 0 260px;   /* width of the image container */
+    position: relative;
+    top: -20px;        /* moves image slightly upward */
+}
+
+/* Image styling */
+.main-image img {
+    width: 100%;
+     max-width: 260px; 
+    border-radius: 1rem;
+    object-fit: cover;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+/* MOBILE FIX: stack vertically */
+@media (max-width: 900px) {
+    .main-layout {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-image {
+        top: 0; /* reset upward shift on mobile */
+        width: 100%;
+        margin-top: 1.5rem;
+    }
+
+    .main-image img {
+        max-width: 280px;
+        margin: 0 auto;
+        display: block;
+    }
+    /* Corruption Image Row */
+.corruption-image-row {
+    margin: 1.5rem 0 1.8rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.corruption-image-row img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 0.8rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.7);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.corruption-image-row img:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(236, 72, 153, 0.35);
+}
+
+}
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-title"><br>
+            <h1>The Price of a Bribe</h1>
+            <p class="subtitle">A License to Tragedy – LG2 Group 4</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#main">Home</a></li>
+                <li><a href="#summary">Summary</a></li>
+                <li><a href="#story">Story</a></li>
+                <li><a href="#video">Video</a></li>
+                <li><a href="#members">Group Members</a></li>
+                <li><a href="#campaign">Social Campaign</a></li>
+                <li><a href="#process">Project Journey</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- main Section -->
+        <section id="mai" class="main">
+            <div class="main-content">
+                <h2>Corruption, Privilege, and the Cost of a Shortcut</h2>
+                <div class="corruption-image-row">
+    <img src="/image/Screenshot 2025-11-23 232832.png" alt="Corruption Image 1">
+
+    <img src="/image/Screenshot 2025-11-23 232915.png" alt="Corruption Image 2">
+
+    <img src="/image/corruptionimg.png" alt="Corruption Image 3">
+</div>
+                <p>
+                    This group project blog presents our short script,
+                    <strong>“The Price of a Bribe: A License to Tragedy”</strong>,
+                    and highlights how each member contributed to bringing this story to life.
+                </p>
+                <p class="hint">
+                    Tip: Use the <strong>← / → arrow keys</strong> or press number keys
+                    (<strong>1–4</strong>) to navigate through group members.
+                </p>
+                <a href="#story" class="btn-primary">Read the Story</a>
+            </div>
+            
+        </section>
+<!-- Summary Section -->
+<section id="summary" class="summary-section">
+    <div class="summary-container">
+        <h2 class="summary-title">Summary</h2>
+        <p class="summary-text">
+          <strong>"The Price of a Bribe: A License to Tragedy"</strong> is a story with great potential, describing how small bribery can sometimes lead one down an unstoppable path towards tragedy. The story revolves around an owner of a license business, one whose whole life has been dependent on bribery—high-end cars, money, and prestige—all acquired by bribery. But all goes well with him and his world of bribery and corruption until his son, brought up with all the luxuries and with an entitlement mentality, asks him for a driving license without attempting the test. This act marks the beginning of his worst tragedy ever.<br><br>
+
+The son, drunk with drink and his own sense of invincibility, meets his death in a fatal accident not long after he has obtained this illegally sanctioned license. This tragedy knocks his father's world sideways, forcing him to reckon with what he has earned with his corrupt actions. So-called shortcuts, actions which had seemed no big deal, come into focus as harbingers of pain and sorrow.<br><br>
+
+The more publicity that surrounds this event, the more that members of the media and, in turn, society must hold the father responsible—not only for his personal crisis but also for his impact upon society and its consequences brought about by corruption. The story serves to illustrate all of this through its graphic and emotional presentation.<br><br>
+
+Finally, it's fair to say that this blogging effort and this screenplay are, in effect, a reflection of society, and what we've learned is that corruption, no matter how commonplace, always has its price. "The Price of a Bribe" encourages one to think not only about those tough choices but also to consider what price may be attached to those easy outs.<br><br>
+        </p>
+    </div>
+</section>
+        <!-- Story Section -->
+        <article id="story" class="story">
+            <header class="section-header">
+                <h2>The Price of a Bribe: A License to Tragedy</h2>
+                <p class="section-subtitle">
+                    A cinematic exploration of how everyday corruption can end in irreversible loss.
+                </p>
+            </header>
+
+            <!-- Intro / Overview -->
+            <section id="story-intro" class="story-block">
+                <h3>Introduction</h3>
+                <p>
+                    This is a story about corruption—but it is an old story—one we know so well that we can almost stop
+                    listening to its particulars because they become part of the background hum of our own everyday
+                    experience. The effects, on the other hand, can suddenly land squarely within the experience of those
+                    on whom they primarily impact. This is a very interesting story told through the script,
+                    <strong>“The Price of a Bribe.”</strong>
+                </p>
+            </section>
+
+            <!-- A LIFE BUILT ON BRIBES -->
+            <section id="story-bribes" class="story-block">
+                <h3>A Life Built on Bribes</h3>
+                <p>
+                    The story revolves around a license company owner, a man who takes bribes with the ease of breathing.
+                    This is a life he has lived to accumulate ill-gotten wealth, wallowing in the riches that come with
+                    corruption, living in a palace-like home, driving luxury cars, and having everything that comes with
+                    success.
+                </p>
+                <p>
+                    The introductory scenes of this story are depicted with a cinematic effect, showing busy office
+                    environments, clandestine transactions involving money, and peeks into luxury, which offer glimpses
+                    into the doubtful morality of the protagonist.
+                </p>
+            </section>
+
+            <!-- A Son’s Request, a Father’s Guilt -->
+            <section id="story-father-son" class="story-block">
+                <h3>A Son’s Request, a Father’s Guilt</h3>
+                <p>
+                    Yet, beneath this façade, trouble is brewing. The protagonist’s only son, spoiled and privileged,
+                    demands that his father draw up a license for him without any questions being asked, with no need to
+                    take a driving test. This is simple in a world where favors are given to the highest bidder.
+                </p>
+                <p>
+                    This one small instance of corruption triggers a chain reaction that sets off a series of tragically
+                    sad events. The protagonist’s son is involved in a fatal accident after being intoxicated both by
+                    liquor and a feeling of being invincible.
+                </p>
+                <p>
+                    The father’s struggle with his son’s death reveals what the true expenses of his deeds have been. All
+                    those bribes, those shortcuts, those sacrifices have culminated into this. The riches he previously
+                    valued no longer matter to him. You cannot put a price on what is gone forever. The heart of this
+                    play is this revelation—losing a child and the choice that led to this loss.
+                </p>
+            </section>
+
+            <!-- Reckoning and Public Outcry -->
+            <section id="story-reckoning" class="story-block">
+                <h3>Reckoning and Public Outcry</h3>
+                <p>
+                    The repercussions come quickly. Media and photographers converge on the family, hungry to identify and
+                    shame one man’s corrupt behavior that has put untold numbers of lives at risk. Through probing
+                    interviews and relentless questioning, the shortcomings of this father are revealed not only to society
+                    but to himself.
+                </p>
+                <p>
+                    The message is conveyed through stories and revelations: this death is not an accident but the
+                    inevitable consequence of a life lived outside the rules that are meant to protect people.
+                </p>
+            </section>
+
+            <!-- A Haunting End -->
+            <section id="story-ending" class="story-block">
+                <h3>A Haunting End</h3>
+                <p>
+                    The beginning and end credits of the script are terrifying because they are simple. A darkened room,
+                    an inert body gently swinging to and fro in complete silence, and a flashing gold Rolex watch—symbols
+                    of what success is supposed to represent.
+                </p>
+                <p>
+                    The viewer is left with a chilling image after mere seconds: the true measure of corruption is not to
+                    be found in money, but in lives.
+                </p>
+            </section>
+
+            <!-- A Story for Our Times -->
+            <section id="story-message" class="story-block">
+                <h3>A Story for Our Times</h3>
+                <p>
+                    <strong>“The Price of a Bribe”</strong> is more than just a warning story—it reflects our society. It
+                    is a call to take a second look, to realize the ripple effects that corruption has, and to remember
+                    that, regardless of how much we have, we can ultimately never pay the true price for our actions.
+                </p>
+                <p>
+                    Because this play is short and cinematic, it is more memorable in its message. It reminds us that the
+                    “small” act of taking or giving a bribe can lead to a cost far greater than money: the loss of a life,
+                    a family, and a future.
+                </p>
+            </section>
+        </article>
+<!-- Video Section -->
+<section id="video" class="video-section">
+    <header class="section-header">
+        <h2>Video: The Price of a Bribe</h2>
+        <p class="section-subtitle">
+            Watch our short video adaptation of <strong>“The Price of a Bribe: A License to Tragedy”</strong>,
+            created by our group to visually represent the key moments of the story.
+        </p>
+    </header>
+
+    <div class="video-layout">
+        <!-- Video Player -->
+        <div class="video-player">
+            <!-- Replace the src value with your actual YouTube or embed link -->
+            <div class="video-frame">
+               <iframe width="560" height="315" src="https://www.youtube.com/embed/BgOSPIIhxdk?si=QTRgT5D-WZHHiwkd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- Video Description & Highlights -->
+        <div class="video-info">
+            <h3>About the Video</h3>
+            <p>
+                This video is a visual interpretation of our script, highlighting the main turning points in
+                the story— the father’s corrupt decisions, the son’s tragic accident, the media’s reaction,
+                and the emotional cost of bribery.
+            </p>
+            <ul class="video-points">
+                <li>Shows how a fake license leads to a real tragedy.</li>
+                <li>Emphasises the emotional breakdown of the father.</li>
+                <li>Raises awareness about corruption in licensing and road safety.</li>
+                <li>Designed and produced collaboratively by all 9 group members.</li>
+            </ul>
+            <p class="video-note">
+                Note: If the video does not load, please check the internet connection or open it directly on YouTube.
+            </p>
+        </div>
+    </div>
+</section>
+
+               <!-- Group Members Section -->
+        <section id="members" class="members">
+            <header class="section-header">
+                <h2>Meet the Team</h2>
+                <p class="section-subtitle">
+                    Each member of LG2 Group 4 contributed to different parts of
+                    <strong>“The Price of a Bribe”</strong>.
+                    Hover over or select a card to see more.
+                </p>
+            </header>
+
+            <div class="members-grid" aria-label="Group members list">
+                <!-- Member 1 -->
+                <article
+                    id="member1"
+                    class="member-card active"
+                    tabindex="0"
+                    data-index="0"
+                    data-key="1"
+                >
+                    <figure class="member-photo-wrapper">
+                        <img src="/image/divya.jpg" alt="Divya Sagar Limbu – Script writer">
+                        <figcaption>Photo: Provided by Divya</figcaption>
+                    </figure>
+                    <div class="member-info">
+                        <h3>Divya Sagar Limbu – Script & Story Structure</h3>
+                        <p class="member-role">
+                            Focused on the core storyline and emotional beats.
+                        </p>
+                        <p class="member-short">
+                            Wrote the main narrative and structured the sections:
+                            <em>A Life Built on Bribes</em> and
+                            <em>A Son’s Request, a Father’s Guilt</em>.
+                        </p>
+                        <button class="btn-secondary toggle-details" type="button">
+                            View more
+                        </button>
+                        <div class="member-details">
+                            <ul>
+                                <li>Drafted the original story concept and overall plot.</li>
+                                <li>Refined character motivations for the father and son.</li>
+                                <li>Ensured the script clearly shows how “small” corruption leads
+                                    to a huge tragedy.</li>
+                                <li>Helped adapt the script into this blog format.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Member 2 -->
+                <article
+                    id="member2"
+                    class="member-card"
+                    tabindex="0"
+                    data-index="1"
+                    data-key="2"
+                >
+                    <figure class="member-photo-wrapper">
+                        <img src="/image/samman.jpeg" alt="Samman Shrestha – Visual and cinematic designer">
+                        <figcaption>Photo: Provided by Samman</figcaption>
+                    </figure>
+                    <div class="member-info">
+                        <h3>Samman Shrestha – Visual & Cinematic Design</h3>
+                        <p class="member-role">
+                            Translated the script into visual scenes and mood.
+                        </p>
+                        <p class="member-short">
+                            Designed the office, luxury home, and accident scenes, plus the
+                            haunting ending visuals.
+                        </p>
+                        <button class="btn-secondary toggle-details" type="button">
+                            View more
+                        </button>
+                        <div class="member-details">
+                            <ul>
+                               
+                                <li>Designed the final hanging scene and Rolex watch imagery.</li>
+                                <li>Ensured shots matched the emotional tone of each story part.</li>
+                                <li>Supported blog layout ideas to keep a cinematic feel.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Member 3 -->
+                <article
+                    id="member3"
+                    class="member-card"
+                    tabindex="0"
+                    data-index="2"
+                    data-key="3"
+                >
+                    <figure class="member-photo-wrapper">
+                        <img src="/image/aaryan.jpeg" alt="Aryan Panta – Acting & Character Performance">
+                        <figcaption>Photo: Provided by Aryan</figcaption>
+                    </figure>
+                    <div class="member-info">
+                        <h3>Aryan Panta–  Acting & Character Performance</h3>
+                        <p class="member-role">
+                            Connected scenes smoothly and managed pacing.
+                        </p>
+                        <p class="member-short">
+                            Worked on the media confrontation scenes, and
+                            the transitions between them.
+                        </p>
+                        <button class="btn-secondary toggle-details" type="button">
+                            View more
+                        </button>
+                        <div class="member-details">
+                            <ul>
+                                <li>Acted as main character.</li>
+                                <li>Structured the “Reckoning and Public Outcry” section.</li>
+                                <li>Helped maintain logical flow between cause and consequence.</li>
+                                <li>Played the role of corrupt dad in the video.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Member 4 -->
+                <article
+                    id="member4"
+                    class="member-card"
+                    tabindex="0"
+                    data-index="3"
+                    data-key="4"
+                >
+                    <figure class="member-photo-wrapper">
+                        <img src="/image/aashray.jpeg" alt="Aashray Thapa –  Acting & Character Performance">
+                        <figcaption>Photo: Provided by Aashray</figcaption>
+                    </figure>
+                    <div class="member-info">
+                        <h3>Aashray Thapa –  Acting & Character Performance</h3>
+                        <p class="member-role">
+                            Connected the script to wider social issues.
+                            Worked on the accident sequence.
+                        </p>
+                      
+                        <button class="btn-secondary toggle-details" type="button">
+                            View more
+                        </button>
+                        <div class="member-details">
+                            <ul>
+                                <li>Drafted the “Story for Our Times” reflection.</li>
+                                <li>Explained how the script mirrors everyday corruption.</li>
+                              <li>Played the role of spoiled son.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Member 5 -->
+                <article
+                    id="member5"
+                    class="member-card"
+                    tabindex="0"
+                    data-index="4"
+                    data-key="5"
+                >
+                    <figure class="member-photo-wrapper">
+                        <img src="/image/neeschit.jpg" alt="Neeschit Manandhar – Direction and blocking">
+                        <figcaption>Photo: Provided by Neeschit</figcaption>
+                    </figure>
+                    <div class="member-info">
+                        <h3>Neeschit Manandhar – Direction & Scene Blocking</h3>
+                        <p class="member-role">
+                            Guided how characters move and interact in each scene.
+                        </p>
+                        <p class="member-short">
+                            Focused on the father–son moments and the media confrontation to
+                            make emotions clear and believable.
+                        </p>
+                        <button class="btn-secondary toggle-details" type="button">
+                            View more
+                        </button>
+                        <div class="member-details">
+                            <ul>
+                                <li>Planned camera angles and character positions for key scenes.</li>
+                                <li>Adjusted blocking to highlight power and guilt in the story.</li>
+                                <li>Worked closely with the script team to keep actions realistic.</li>
+                                <li>Helped coordinate rehearsals and feedback sessions.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Member 6 -->
+                <article
+                    id="member6"
+                    class="member-card"
+                    tabindex="0"
+                    data-index="5"
+                    data-key="6"
+                >
+                    <figure class="member-photo-wrapper">
+                        <img src="/image/priya.jpeg" alt="Priya Luitel – Sound and music design">
+                        <figcaption>Photo: Provided by Priya</figcaption>
+                    </figure>
+                    <div class="member-info">
+                        <h3>Priya Luitel – Sound & Music Design</h3>
+                        <p class="member-role">
+                            Created the audio mood of the project.
+                        </p>
+                        <p class="member-short">
+                            Worked on ambient sounds for office and street scenes and chose
+                            music to support the tragic tone of the ending.
+                        </p>
+                        <button class="btn-secondary toggle-details" type="button">
+                            View more
+                        </button>
+                        <div class="member-details">
+                            <ul>
+                                <li>Designed background soundscapes for each major location.</li>
+                                <li>Selected subtle effects for the accident and final scenes.</li>
+                                <li>Balanced dialogue and background audio for clarity.</li>
+                                <li>Coordinated timing of music cues with emotional beats.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Member 7 -->
+                <article
+                    id="member7"
+                    class="member-card"
+                    tabindex="0"
+                    data-index="6"
+                    data-key="7"
+                >
+                    <figure class="member-photo-wrapper">
+                        <img src="/image/dharke.jpg" alt="Dharke Lama – Acting and character performance">
+                        <figcaption>Photo: Provided by Dharke</figcaption>
+                    </figure>
+                    <div class="member-info">
+                        <h3>Dharke Lama  – Acting & Character Performance</h3>
+                        <p class="member-role">
+                            Helped bring the characters to life through acting.
+                        </p>
+                        <p class="member-short">
+                            Contributed as a supporting actor in key emotional scenes, and also acted as a person giving bribe.
+                        </p>
+                        <button class="btn-secondary toggle-details" type="button">
+                            View more
+                        </button>
+                        <div class="member-details">
+                            <ul>
+                                <li>Practised and performed key emotional scenes.</li>
+                                <li>Gave feedback on dialogue based on performance experience.</li>
+                                <li>Supported other members in rehearsing their roles.</li>
+                                <li>Helped maintain consistency in character behaviour.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Member 8 -->
+                <article
+                    id="member8"
+                    class="member-card"
+                    tabindex="0"
+                    data-index="7"
+                    data-key="8"
+                >
+                    <figure class="member-photo-wrapper">
+                        <img src="/image/samir.jpg" alt="Samir KC – Documentation and reporting">
+                        <figcaption>Photo: Provided by Samir</figcaption>
+                    </figure>
+                    <div class="member-info">
+                        <h3>Samir KC – Documentation & Reporting</h3>
+                        <p class="member-role">
+                            Managed written documentation and project records.
+                        </p>
+                        <p class="member-short">
+                            Prepared the written report, organised meeting notes, and helped
+                            align this blog with assignment requirements.
+                        </p>
+                        <button class="btn-secondary toggle-details" type="button">
+                            View more
+                        </button>
+                        <div class="member-details">
+                            <ul>
+                                <li>Compiled contributions from all members into one report.</li>
+                                <li>Recorded decisions and changes during group discussions.</li>
+                                <li>Checked formatting, grammar, and clarity in documents.</li>
+                                <li>Helped ensure deadlines and submission criteria were met.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Member 9 -->
+                <article
+                    id="member9"
+                    class="member-card"
+                    tabindex="0"
+                    data-index="8"
+                    data-key="9"
+                >
+                    <figure class="member-photo-wrapper">
+                        <img src="/image/Aashan.png" alt="Aashan – Web and blog development">
+                        <figcaption>Photo: Provided by Aashan</figcaption>
+                    </figure>
+                    <div class="member-info">
+                        <h3>Aashan Khanal – Web & Blog Development</h3>
+                        <p class="member-role">
+                            Built and customised the online blog page.
+                        </p>
+                        <p class="member-short">
+                            Converted the script and reflections into this interactive blog with
+                            HTML, CSS, and JavaScript.
+                        </p>
+                        <button class="btn-secondary toggle-details" type="button">
+                            View more
+                        </button>
+                        <div class="member-details">
+                            <ul>
+                                <li>Designed the layout of the blog sections.</li>
+                                <li>Implemented hover effects and keyboard navigation.</li>
+                                <li>Ensured the page works on different devices and screens.</li>
+                                <li>Coordinated final content updates with the whole group.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+ <aside
+                    id="campaign"
+                    class="social-campaign"
+                    tabindex="0"
+                    aria-label="Social media campaign gallery"
+                >
+                    <h3>Social Media Campaign</h3>
+                    <p class="campaign-intro">
+                        We created a series of social media posts to raise awareness about
+                        corruption in licensing and road safety. Click an image or use keys
+                        <strong>Z</strong> (previous) and 
+                        <strong></strong> (previous) and <strong>C</strong> (next) while this box
+                        is selected to view details.
+                    </p>
+
+                    <!-- Image thumbnails  -->
+                    <div class="campaign-image-list">
+                        <button
+                            class="campaign-item active"
+                            type="button"
+                            data-title="Post 1"
+                           
+                        >
+                            <img src="/image/campaign 1.png" alt="Campaign post 1 – pic">
+                        </button>
+
+                        <button
+                            class="campaign-item"
+                            type="button"
+                            data-title="Post 2 "
+                        >
+                            <img src="/image/campaign 2.jpg" alt="Campaign post 2 – pic">
+                        </button>
+
+                        <button
+                            class="campaign-item"
+                            type="button"
+                            data-title="Post 3 "
+                        >
+                            <img src="/image/campaign 3.jpg" alt="Campaign post 3 – pic">
+                        </button>
+
+                        <button
+                            class="campaign-item"
+                            type="button"
+                            data-title="Post 4 "
+                        >
+                            <img src="/image/Screenshot 2025-11-23 230516.png" alt="Campaign post 4 – pic">
+                        </button>
+                    </div>
+
+                    <!-- Details area updated by click or key events -->
+                    <div class="campaign-details">
+                        <h4 id="campaign-title">Post 1 – The Price of a Shortcut</h4>
+                        <p id="campaign-text">
+                            A poster showing a license form being exchanged for money, with a faded
+                            crash scene in the background. Caption: ‘A short cut today, a tragedy tomorrow.’
+                        </p>
+                        <p class="campaign-hint">
+                            Tip: Click any image or focus this box and press <strong>Z</strong>/<strong>C</strong>
+                            to move between posts.
+                        </p>
+                    </div>
+                </aside>
+            </div>
+
+            <p class="keyboard-hint">
+                Keyboard controls:
+                <span>← / → : Move between members</span> |
+                <span>1–9 : Jump to a specific member</span> |
+                <span>Enter / Space : Toggle details of the focused member</span> |
+                <span>Z / C (in campaign box) : Switch campaign posts</span>
+            </p>
+        </section>
+
+        <!-- Small script just for the Social Media Campaign keyboard & click behaviour -->
+        <script>
+            (function () {
+                const campaign = document.getElementById('campaign');
+                if (!campaign) return;
+
+                const items = Array.from(campaign.querySelectorAll('.campaign-item'));
+                const titleEl = document.getElementById('campaign-title');
+                const textEl = document.getElementById('campaign-text');
+
+                let activeIndex = 0;
+
+                function updateCampaignActive(index) {
+                    if (index < 0 || index >= items.length) return;
+                    activeIndex = index;
+
+                    items.forEach(btn => btn.classList.remove('active'));
+                    const btn = items[activeIndex];
+                    btn.classList.add('active');
+
+                    if (titleEl) {
+                        titleEl.textContent = btn.dataset.title || '';
+                    }
+                    if (textEl) {
+                        textEl.textContent = btn.dataset.description || '';
+                    }
+                }
+
+                // Click: change active campaign post
+                items.forEach((btn, index) => {
+                    btn.addEventListener('click', () => {
+                        updateCampaignActive(index);
+                    });
+                });
+
+                // Keyboard: when campaign box is focused, use Z / C to switch posts
+                campaign.addEventListener('keydown', (event) => {
+                    if (event.key === 'c' || event.key === 'C') {
+                        event.preventDefault();
+                        updateCampaignActive((activeIndex + 1) % items.length);
+                    } else if (event.key === 'z' || event.key === 'Z') {
+                        event.preventDefault();
+                        updateCampaignActive((activeIndex - 1 + items.length) % items.length);
+                    }
+                });
+
+                // Initialize first post
+                updateCampaignActive(0);
+            })();
+        </script>
+
+            <p class="keyboard-hint">
+                Keyboard controls:
+                <span>← / → : Move between members</span> |
+                <span>1–9 : Jump to a specific member</span> |
+                <span>Enter / Space : Toggle details of the focused member</span>
+            </p>
+        </section>
+
+
+        <!-- Project Journey / Challenges Section -->
+        <section id="process" class="process">
+            <header class="section-header">
+                <h2>Project Journey & Collaboration</h2>
+                <p class="section-subtitle">
+                    How we developed “The Price of a Bribe” from idea to script and blog.
+                </p>
+            </header>
+
+            <div class="process-grid">
+                <article class="process-card">
+                    <h3>Idea Development</h3>
+                    <p>
+                        We began by discussing everyday examples of corruption, especially related
+                        to licenses and driving. From there, we shaped a story that shows how a
+                        “simple” bribe can lead to a tragic chain of events.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <h3>Writing & Rewriting</h3>
+                    <p>
+                        The first draft focused mainly on the accident. Later drafts added more depth
+                        to the father–son relationship, the media’s role, and the symbolic ending
+                        with the swinging body and Rolex watch.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <h3>Challenges & Solutions</h3>
+                    <p>
+                        One challenge was balancing emotional scenes with clear messaging. We solved
+                        this by breaking the story into sections and assigning different members to
+                        refine each part: luxury and corruption, the accident, the public outcry,
+                        and the final reflection.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <h3>From Script to Blog</h3>
+                    <p>
+                        Finally, we turned the script into this blog page. We used HTML, CSS, and
+                        JavaScript to make the content accessible, interactive, and easy to navigate,
+                        while still respecting the serious message of the story.
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 LG2 Group 4 – “The Price of a Bribe”. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#main">Back to top</a>
+            <a href="#story">Read Story</a>
+            <a href="#members">View Group</a>
+        </div>
+    </footer>
+
+    <script>
+        // Handle member card active state, expand/collapse, and keyboard navigation
+
+        const memberCards = Array.from(document.querySelectorAll('.member-card'));
+        let currentMemberIndex = 0;
+
+        // Helper: set active card
+        function setActiveMember(index, scroll = true) {
+            if (index < 0 || index >= memberCards.length) return;
+            currentMemberIndex = index;
+
+            memberCards.forEach(card => card.classList.remove('active'));
+            const activeCard = memberCards[currentMemberIndex];
+            activeCard.classList.add('active');
+
+            if (scroll) {
+                activeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Helper: toggle expanded details on a given card
+        function toggleCardDetails(card) {
+            card.classList.toggle('expanded');
+        }
+
+        // Click handlers for "View more" buttons
+        memberCards.forEach(card => {
+            const button = card.querySelector('.toggle-details');
+            if (!button) return;
+
+            button.addEventListener('click', (event) => {
+                event.stopPropagation();
+                toggleCardDetails(card);
+            });
+
+            // Also allow clicking on the whole card to expand
+            card.addEventListener('click', (event) => {
+                // Prevent double-trigger from button click
+                if (event.target === button) return;
+                toggleCardDetails(card);
+                setActiveMember(memberCards.indexOf(card), false);
+            });
+
+            // Focus styling when tabbing
+            card.addEventListener('focus', () => {
+                setActiveMember(memberCards.indexOf(card), false);
+            });
+        });
+
+        // Global keyboard navigation
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+
+            // Left / Right arrows: cycle through members
+            if (key === 'ArrowRight') {
+                event.preventDefault();
+                const next = (currentMemberIndex + 1) % memberCards.length;
+                setActiveMember(next);
+            } else if (key === 'ArrowLeft') {
+                event.preventDefault();
+                const prev = (currentMemberIndex - 1 + memberCards.length) % memberCards.length;
+                setActiveMember(prev);
+            }
+
+            // Number keys 1–9 (we’re using 1–4)
+            if (/^[1-9]$/.test(key)) {
+                const num = parseInt(key, 10);
+                const idx = num - 1;
+                if (idx >= 0 && idx < memberCards.length) {
+                    event.preventDefault();
+                    setActiveMember(idx);
+                }
+            }
+
+            // Enter / Space: toggle details on active card
+            if (key === 'Enter' || key === ' ') {
+                const activeCard = memberCards[currentMemberIndex];
+                if (document.activeElement === activeCard || activeCard.contains(document.activeElement)) {
+                    event.preventDefault();
+                    toggleCardDetails(activeCard);
+                }
+            }
+
+            // Optional: press "S" to jump to story section
+            if (key === 'x' || key === 'X') {
+                const story = document.getElementById('story');
+                if (story) {
+                    story.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+
+        // Initialize first active member
+        setActiveMember(0, false);
+    </script>
+</body>
+</html>
